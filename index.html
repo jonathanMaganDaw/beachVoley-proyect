@@ -21,7 +21,7 @@
             <img class="nav-logo-img" src="img/logo.png" alt="Logotipo BeachVoley">
         </a>
         <nav class="main-nav" aria-label="Navegación principal">
-            <!-- Burguer Icon -->
+            <!-- Burger Icon -->
             <div class="nav-toggle">
                 <i class="fa-solid fa-bars"></i>
             </div>
@@ -30,13 +30,14 @@
                 <li><a class="link nav-link" href="#pasion">Pasión</a></li>
                 <li><a class="link nav-link" href="#academia">Academia</a></li>
                 <li><a class="link nav-link" href="#tarifas">Tarifas</a></li>
+                <li><a class="link nav-link" href="#torneos">Torneos</a></li>
                 <li><a class="link nav-link" href="#galeria">Galería</a></li>
                 <li><a class="link nav-link" href="#contacto">Contacto</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Hero / Vídeo -->
+    <!-- Hero / Video -->
     <section id="landing-video" class="section">
         <video class="hero-video" autoplay muted loop playsinline poster="imagen-de-cararga.jpg">
             <source src="media/background-video.webm" type="video/webm">
@@ -50,7 +51,7 @@
     </section>
 
     <main>
-        <!-- Pasion -->
+        <!-- Passion -->
         <section id="pasion" class="section">
             <h2 class="section-title">Nuestra Pasión</h2>
             <div class="card-container">
@@ -165,6 +166,46 @@
             </div>
         </section>
 
+        <!-- Tournaments (CRUD) -->
+        <section id="torneos" class="section">
+            <h2 class="section-title">Torneos y Eventos</h2>
+            <p class="text section-p">Consulta los próximos torneos, añade nuevos, modifícalos o elimínalos.</p>
+
+            <div class="crud-layout">
+                <!-- Form (Create / Update) -->
+                <form id="torneo-form" class="crud-form">
+                    <h3 id="form-title" class="card-title">Añadir torneo</h3>
+                    <input type="hidden" id="torneo-id">
+
+                    <label class="crud-label" for="torneo-nombre">Nombre del torneo</label>
+                    <input class="input-field crud-input" type="text" id="torneo-nombre" required>
+
+                    <label class="crud-label" for="torneo-fecha">Fecha</label>
+                    <input class="input-field crud-input" type="date" id="torneo-fecha" required>
+
+                    <label class="crud-label" for="torneo-nivel">Nivel</label>
+                    <select class="input-field crud-input" id="torneo-nivel">
+                        <option value="Principiante">Principiante</option>
+                        <option value="Intermedio">Intermedio</option>
+                        <option value="Avanzado">Avanzado</option>
+                    </select>
+
+                    <label class="crud-label" for="torneo-precio">Precio inscripción (€)</label>
+                    <input class="input-field crud-input" type="number" id="torneo-precio" min="0" required>
+
+                    <div class="crud-actions">
+                        <button type="submit" id="btn-guardar" class="crud-btn crud-btn-primary">Guardar torneo</button>
+                        <button type="button" id="btn-cancelar" class="crud-btn crud-btn-ghost" hidden>Cancelar</button>
+                    </div>
+                </form>
+
+                <!-- List (Read) -->
+                <div class="crud-list-wrap">
+                    <div id="torneos-list" class="crud-list"></div>
+                </div>
+            </div>
+        </section>
+
         <!-- Gallery -->
         <section id="galeria" class="section">
             <h2 class="section-title">Galería de Imágenes</h2>
@@ -236,6 +277,8 @@
             <p class="text">&copy; 2026 BeachVoley. Todos los derechos reservados.</p>
         </div>
     </footer>
+    <script src="js/mobile-nav.js"></script>
+    <script src="js/crud.js"></script>
 </body>
 
 </html>

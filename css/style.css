@@ -1,19 +1,19 @@
-/* Importación de fuentes */
+/* Font imports */
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
 
-/* Custom Colors + ajustes globales del documento (:root equivale a <html>) */
+/* Custom Colors + global document settings (:root is equivalent to <html>) */
 :root {
-    --mikasa-blue: #1133A1;          /* Azul Primario */
-    --mikasa-yellow: #FFD200;        /* Amarillo de Acento */
-    --mikasa-white: #FFFFFF;         /* Blanco Panel */
-    --mikasa-gray-bg: #f4f6f9;       /* Gris Pista */
-    --mikasa-dark-text: #0B1E5B;     /* Azul Profundo para Textos */
-    --mikasa-dark-footer: #07133b;   /* Azul para Footer */
+    --mikasa-blue: #1133A1;          /* Primary Blue */
+    --mikasa-yellow: #FFD200;        /* Accent Yellow */
+    --mikasa-white: #FFFFFF;         /* Panel White */
+    --mikasa-gray-bg: #f4f6f9;       /* Court Gray */
+    --mikasa-dark-text: #0B1E5B;     /* Deep Blue for Text */
+    --mikasa-dark-footer: #07133b;   /* Footer Blue */
 
     /* Scroll Settings */
     scroll-behavior: smooth;
-    scroll-padding-top: 10vh; /* Deja un respiro superior para que el título no quede tapado por el header */
+    scroll-padding-top: 10vh; /* Leaves some top space so the title is not hidden behind the header */
 }
 
 /* General Reset */
@@ -31,7 +31,7 @@
     background-color: var(--mikasa-gray-bg);
 }
 
-/* Todos los títulos comparten fuente */
+/* All titles share the same font */
 
 .hero-title,
 .section-title,
@@ -111,7 +111,7 @@
     align-items: center;
 }
 
-/* Burguer Icon */
+/* Burger Icon */
 .nav-toggle {
     display: none;
     color: var(--mikasa-yellow);
@@ -134,7 +134,7 @@
     text-decoration: underline;
 }
 
-/* --------- Hero / Vídeo --------- */
+/* --------- Hero / Video --------- */
 #landing-video {
     margin-top: 10vh;
     position: relative;
@@ -500,8 +500,26 @@
         display: block;
     }
 
+    .nav-toggle {
+        cursor: pointer;
+    }
+
     .nav-list {
         display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.5rem 0;
+        background-color: var(--mikasa-dark-text);
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-list.open {
+        display: flex;
     }
 
     .card, .card-academy {
@@ -528,5 +546,223 @@
     .gallery-img {
         width: 500px;
         height: 450px;
+    }
+}
+
+/* --------- CRUD Tournaments --------- */
+#torneos {
+    background-color: var(--mikasa-white);
+    width: 100%;
+}
+
+.crud-layout {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.crud-form {
+    flex: 1 1 320px;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    text-align: left;
+    background-color: var(--mikasa-gray-bg);
+    border-radius: 1rem;
+    border-top: 6px solid var(--mikasa-yellow);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.crud-form.editing {
+    border-top-color: var(--mikasa-blue);
+}
+
+.crud-label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+}
+
+.crud-input {
+    border: 1px solid #d5dbe8;
+    box-shadow: none;
+    background-color: var(--mikasa-white);
+    color: var(--mikasa-dark-text);
+    font-family: inherit;
+}
+
+.crud-input:focus,
+.crud-btn:focus-visible {
+    outline: 3px solid var(--mikasa-yellow);
+    outline-offset: 1px;
+}
+
+.crud-textarea {
+    height: 90px;
+    resize: vertical;
+}
+
+.crud-error {
+    min-height: 1.2rem;
+    color: #b3261e;
+    font-size: 0.9rem;
+}
+
+.crud-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.crud-btn {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    border-radius: 2rem;
+    padding: 0.5rem 1.4rem;
+    border: 2px solid var(--mikasa-dark-text);
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--mikasa-dark-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.crud-btn:hover {
+    background-color: var(--mikasa-dark-text);
+    color: var(--mikasa-white);
+}
+
+.crud-btn-primary {
+    background-color: var(--mikasa-yellow);
+    border-color: var(--mikasa-yellow);
+}
+
+.crud-btn-danger {
+    border-color: #b3261e;
+    color: #b3261e;
+}
+
+.crud-btn-danger:hover {
+    background-color: #b3261e;
+    color: var(--mikasa-white);
+}
+
+.crud-list-wrap {
+    flex: 2 1 480px;
+    max-width: 720px;
+    text-align: left;
+}
+
+.crud-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.crud-toolbar select {
+    flex: 1 1 180px;
+    width: auto;
+}
+
+.crud-count {
+    margin: 0.8rem 0;
+    font-weight: 700;
+}
+
+.crud-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.torneo-item {
+    display: flex;
+    gap: 1rem;
+    background-color: var(--mikasa-white);
+    border-radius: 0.75rem;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.torneo-date {
+    flex: 0 0 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--mikasa-dark-text);
+    color: var(--mikasa-yellow);
+    font-family: "Bebas Neue", sans-serif;
+    text-align: center;
+    padding: 0.5rem;
+}
+
+.torneo-day {
+    font-size: 2.6rem;
+    line-height: 1;
+}
+
+.torneo-month {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.torneo-body {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.torneo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    font-size: 0.95rem;
+}
+
+.torneo-badge {
+    display: inline-block;
+    padding: 0.1rem 0.7rem;
+    border-radius: 1rem;
+    background-color: var(--mikasa-blue);
+    color: var(--mikasa-white);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.torneo-item .crud-actions .crud-btn {
+    font-size: 1rem;
+    padding: 0.2rem 1rem;
+}
+
+.crud-empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    border: 2px dashed #c3cce0;
+    border-radius: 0.75rem;
+}
+
+@media screen and (max-width: 768px) {
+    .crud-form,
+    .crud-list-wrap {
+        max-width: 100%;
+    }
+
+    .crud-form .form-row {
+        flex-direction: column;
+    }
+
+    .torneo-date {
+        flex-basis: 64px;
     }
 }
