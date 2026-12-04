@@ -1,110 +1,126 @@
-// Tournaments CRUD (data in JSON format)
+// Initial array of tournament objects
+let tournaments = [
+    { tournament: "Open Las Canteras", date: "2026-12-19", level: "Intermedio", price: 20 },
+    { tournament: "Copa Iniciación", date: "2027-01-16", level: "Principiante", price: 12 },
+    { tournament: "Circuito Élite Arena", date: "2027-03-13", level: "Avanzado", price: 30 },
+];
 
-// Data in JSON format (kept in memory while the page is open)
-let torneos = JSON.parse(`[
-    { "id": 1, "nombre": "Open Las Canteras", "fecha": "2026-12-19", "nivel": "Intermedio", "precio": 20 },
-    { "id": 2, "nombre": "Copa Iniciación", "fecha": "2027-01-16", "nivel": "Principiante", "precio": 12 },
-    { "id": 3, "nombre": "Circuito Élite Arena", "fecha": "2027-03-13", "nivel": "Avanzado", "precio": 30 }
-]`);
+// Position of the tournament being edited (-1 when adding a new one)
+let editingId = -1;
 
-const form = document.getElementById("torneo-form");
-const formTitle = document.getElementById("form-title");
-const inputId = document.getElementById("torneo-id");
-const inputNombre = document.getElementById("torneo-nombre");
-const inputFecha = document.getElementById("torneo-fecha");
-const inputNivel = document.getElementById("torneo-nivel");
-const inputPrecio = document.getElementById("torneo-precio");
-const btnGuardar = document.getElementById("btn-guardar");
-const btnCancelar = document.getElementById("btn-cancelar");
-const lista = document.getElementById("torneos-list");
+function listenOnTournamentFormSubmit() {
+    const tournamentForm = document.getElementById("torneo-form");
+    tournamentForm.addEventListener("submit", saveTournament);
+}
+
+function listenOnCancelButton() {
+    const cancelButton = document.getElementById("btn-cancelar");
+    cancelButton.addEventListener("click", resetForm);
+}
+
+// CREATE and UPDATE: when the form is submitted
+function saveTournament(event) {
+    event.preventDefault();
+    const tournament = event.target.tournament.value;
+    const date = event.target.date.value;
+    const level = event.target.level.value;
+    const price = event.target.price.value;
+
+    if (!tournament || !date || !price) {
+        console.log("Faltan datos.");
+        return;
+    }
+
+    const newTournament = {
+        tournament: tournament, date: date, level: level, price: price
+    };
+
+    if (editingId == -1) {
+        tournaments.push(newTournament);
+        console.log(`Se ha añadido el torneo ${tournament}`);
+    } else {
+        tournaments[editingId] = newTournament;
+        console.log(`Se ha modificado el torneo ${tournament}`);
+    }
+
+    resetForm();
+    showTournaments();
+}
 
 // READ: show all tournaments
-function mostrarTorneos() {
-    lista.innerHTML = "";
+function showTournaments() {
+    const tournamentListContainer = document.getElementById("torneos-list");
 
-    for (let i = 0; i < torneos.length; i++) {
-        const t = torneos[i];
-        lista.innerHTML += `
+    let allTournaments = "";
+
+    for (let i = 0; i < tournaments.length; i++) {
+        allTournaments += `
             <article class="torneo-item">
                 <div class="torneo-body">
-                    <h3 class="card-title">${t.nombre}</h3>
+                    <h3 class="card-title">${tournaments[i].tournament}</h3>
                     <div class="torneo-meta">
-                        <span class="torneo-badge">${t.nivel}</span>
-                        <span>Fecha: ${t.fecha}</span>
-                        <span>Precio: ${t.precio} €</span>
+                        <span class="torneo-badge">${tournaments[i].level}</span>
+                        <span>Fecha: ${tournaments[i].date}</span>
+                        <span>Precio: ${tournaments[i].price} €</span>
                     </div>
                     <div class="crud-actions">
-                        <button class="crud-btn" onclick="editarTorneo(${t.id})">Editar</button>
-                        <button class="crud-btn crud-btn-danger" onclick="eliminarTorneo(${t.id})">Eliminar</button>
+                        <button class="crud-btn" onclick="editTournament(${i})">Editar</button>
+                        <button class="crud-btn crud-btn-danger" onclick="deleteTournament(${i})">Eliminar</button>
                     </div>
                 </div>
             </article>
         `;
     }
+
+    tournamentListContainer.innerHTML = allTournaments;
 }
 
-// CREATE and UPDATE: when the form is submitted
-form.addEventListener("submit", function (e) {
-    e.preventDefault();
+// UPDATE: fill the form with the data of the tournament
+function editTournament(id) {
+    console.log(`Se pulsó el botón Editar del torneo ${id}`);
 
-    if (inputId.value == "") {
-        // Create a new tournament
-        const nuevo = {
-            id: Date.now(),
-            nombre: inputNombre.value,
-            fecha: inputFecha.value,
-            nivel: inputNivel.value,
-            precio: inputPrecio.value
-        };
-        torneos.push(nuevo);
-    } else {
-        // Modify an existing tournament
-        for (let i = 0; i < torneos.length; i++) {
-            if (torneos[i].id == inputId.value) {
-                torneos[i].nombre = inputNombre.value;
-                torneos[i].fecha = inputFecha.value;
-                torneos[i].nivel = inputNivel.value;
-                torneos[i].precio = inputPrecio.value;
-            }
-        }
-    }
+    const tournamentForm = document.getElementById("torneo-form");
+    const formTitle = document.getElementById("form-title");
+    const saveButton = document.getElementById("btn-guardar");
+    const cancelButton = document.getElementById("btn-cancelar");
 
-    limpiarFormulario();
-    mostrarTorneos();
-});
+    tournamentForm.tournament.value = tournaments[id].tournament;
+    tournamentForm.date.value = tournaments[id].date;
+    tournamentForm.level.value = tournaments[id].level;
+    tournamentForm.price.value = tournaments[id].price;
 
-// UPDATE: fill the form with the tournament data
-function editarTorneo(id) {
-    for (let i = 0; i < torneos.length; i++) {
-        if (torneos[i].id == id) {
-            inputId.value = torneos[i].id;
-            inputNombre.value = torneos[i].nombre;
-            inputFecha.value = torneos[i].fecha;
-            inputNivel.value = torneos[i].nivel;
-            inputPrecio.value = torneos[i].precio;
-        }
-    }
+    editingId = id;
+
     formTitle.textContent = "Editar torneo";
-    btnGuardar.textContent = "Guardar cambios";
-    btnCancelar.hidden = false;
+    saveButton.textContent = "Guardar cambios";
+    cancelButton.hidden = false;
 }
 
 // DELETE: remove a tournament
-function eliminarTorneo(id) {
-    torneos = torneos.filter(function (t) {
-        return t.id != id;
-    });
-    mostrarTorneos();
+function deleteTournament(id) {
+    console.log(`Se pulsó el botón Eliminar del torneo ${id}`);
+
+    tournaments.splice(id, 1);
+
+    resetForm();
+    showTournaments();
 }
 
-function limpiarFormulario() {
-    form.reset();
-    inputId.value = "";
+function resetForm() {
+    const tournamentForm = document.getElementById("torneo-form");
+    const formTitle = document.getElementById("form-title");
+    const saveButton = document.getElementById("btn-guardar");
+    const cancelButton = document.getElementById("btn-cancelar");
+
+    tournamentForm.reset();
+
+    editingId = -1;
+
     formTitle.textContent = "Añadir torneo";
-    btnGuardar.textContent = "Guardar torneo";
-    btnCancelar.hidden = true;
+    saveButton.textContent = "Guardar torneo";
+    cancelButton.hidden = true;
 }
 
-btnCancelar.addEventListener("click", limpiarFormulario);
-
-mostrarTorneos();
+showTournaments();
+listenOnTournamentFormSubmit();
+listenOnCancelButton();

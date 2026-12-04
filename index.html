@@ -175,23 +175,22 @@
                 <!-- Form (Create / Update) -->
                 <form id="torneo-form" class="crud-form">
                     <h3 id="form-title" class="card-title">Añadir torneo</h3>
-                    <input type="hidden" id="torneo-id">
 
                     <label class="crud-label" for="torneo-nombre">Nombre del torneo</label>
-                    <input class="input-field crud-input" type="text" id="torneo-nombre" required>
+                    <input class="input-field crud-input" type="text" id="torneo-nombre" name="tournament" required>
 
                     <label class="crud-label" for="torneo-fecha">Fecha</label>
-                    <input class="input-field crud-input" type="date" id="torneo-fecha" required>
+                    <input class="input-field crud-input" type="date" id="torneo-fecha" name="date" required>
 
                     <label class="crud-label" for="torneo-nivel">Nivel</label>
-                    <select class="input-field crud-input" id="torneo-nivel">
+                    <select class="input-field crud-input" id="torneo-nivel" name="level">
                         <option value="Principiante">Principiante</option>
                         <option value="Intermedio">Intermedio</option>
                         <option value="Avanzado">Avanzado</option>
                     </select>
 
                     <label class="crud-label" for="torneo-precio">Precio inscripción (€)</label>
-                    <input class="input-field crud-input" type="number" id="torneo-precio" min="0" required>
+                    <input class="input-field crud-input" type="number" id="torneo-precio" name="price" min="0" required>
 
                     <div class="crud-actions">
                         <button type="submit" id="btn-guardar" class="crud-btn crud-btn-primary">Guardar torneo</button>
